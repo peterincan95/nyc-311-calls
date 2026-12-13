@@ -47,6 +47,15 @@ import { OpacitySlider } from "./OpacitySlider";
 
 const ANNOUNCE_DELAY_MS = 600;
 
+// The credit lines at the bottom left of the map.
+const CREDITS = {
+  author: "Peter Atwood, 2026",
+  dataLabel: "Data: ",
+  dataTitle: "311 Service Requests from 2020 to Present",
+  dataPublisher: ", NYC Open Data",
+  dataUrl: "https://data.cityofnewyork.us/d/erm2-nwe9",
+};
+
 // What the chart's view menu offers, in order.
 const SCATTER_VIEWS: { axis: ScatterAxis; label: string; name: string }[] = [
   { axis: "longitude", label: "Longitude, west to east", name: "longitude and date" },
@@ -495,6 +504,16 @@ function Explorer({ data }: { data: CallData }) {
             {mapDraw.draft && <BoxOutline box={mapDraw.draft} draft />}
           </div>
           {emptyMessage && <p className="empty">{emptyMessage}</p>}
+          <footer className="map-credits">
+            <p>{CREDITS.author}</p>
+            <p>
+              {CREDITS.dataLabel}
+              <a href={CREDITS.dataUrl} target="_blank" rel="noreferrer">
+                {CREDITS.dataTitle}
+              </a>
+              {CREDITS.dataPublisher}
+            </p>
+          </footer>
           <OpacitySlider
             className="map-opacity"
             plotName="Map"
